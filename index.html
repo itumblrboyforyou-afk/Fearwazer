@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FEAR WAZER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(20, 20, 20, 0.8) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(20, 20, 20, 0.8) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+            opacity: 0.3;
+        }
+        
+        .glitch-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .fear-wazer {
+            font-family: 'Orbitron', monospace;
+            font-size: 5.5rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .fear-wazer::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+        }
+        
+        .image-container {
+            width: 85%;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            position: relative;
+            border: 1px solid #333;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+        }
+        
+        .main-image {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .image-container:hover .main-image {
+            transform: scale(1.02);
+        }
+        
+        .lastgod-wazer {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 4px;
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+        }
+        
+        .lastgod-wazer::before,
+        .lastgod-wazer::after {
+            content: '⚡';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            opacity: 0.7;
+        }
+        
+        .lastgod-wazer::before {
+            left: -50px;
+        }
+        
+        .lastgod-wazer::after {
+            right: -50px;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 80px;
+            flex-wrap: wrap;
+        }
+        
+        .telegram-btn {
+            position: relative;
+            background: transparent;
+            color: #fff;
+            border: 2px solid #333;
+            padding: 25px 50px;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            min-width: 300px;
+            justify-content: center;
+        }
+        
+        .telegram-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 136, 204, 0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .telegram-btn:hover::before {
+            left: 100%;
+        }
+        
+        .telegram-btn:hover {
+            border-color: #0088cc;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.3);
+        }
+        
+        .telegram-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .telegram-btn:hover .telegram-icon {
+            transform: scale(1.2);
+        }
+        
+        .security-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #333;
+            padding: 12px 20px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .shield-icon {
+            color: #0088cc;
+            font-size: 1.2rem;
+        }
+        
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0088cc, transparent);
+            animation: scan 3s linear infinite;
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        
+        @media (max-width: 1024px) {
+            .fear-wazer { font-size: 4rem; letter-spacing: 6px; }
+            .lastgod-wazer { font-size: 3rem; }
+            .telegram-btn { min-width: 280px; padding: 22px 40px; }
+        }
+        
+        @media (max-width: 768px) {
+            .fear-wazer { font-size: 3rem; letter-spacing: 4px; }
+            .lastgod-wazer { font-size: 2.2rem; letter-spacing: 3px; }
+            .telegram-btn { 
+                min-width: 100%; 
+                margin: 0 20px;
+                padding: 20px 30px;
+            }
+            .buttons-container { gap: 20px; }
+            .lastgod-wazer::before,
+            .lastgod-wazer::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="glitch-effect"></div>
+    <div class="scan-line"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="fear-wazer">FEAR WAZER</h1>
+        </div>
+        
+        <div class="image-container">
+            <img src="https://i.ibb.co/dJ6fztKn/MG-20260120-214358-719.jpg" alt="FEAR WAZER" class="main-image">
+        </div>
+        
+        <h2 class="lastgod-wazer">LASTGOD WAZER</h2>
+        
+        <div class="buttons-container">
+            <a href="https://t.me/fearteamkurulus" target="_blank" class="telegram-btn">
+                <span class="telegram-icon">✈</span>
+                <span>FEAR TEAM KURULUŞ</span>
+            </a>
+            <a href="https://t.me/wazerefsanesi" target="_blank" class="telegram-btn">
+                <span class="telegram-icon">✈</span>
+                <span>WAZER EFSANESİ</span>
+            </a>
+        </div>
+    </div>
+    
+    <div class="security-badge">
+        <span class="shield-icon">🇨🇵</span>
+        <span>FEAR WAZER 😁</span>
+    </div>
+
+    <script>
+        
+        const glitchEffect = document.querySelector('.glitch-effect');
+        const glitchColors = ['#0088cc', '#ff0000', '#00ff00'];
+        
+        function createGlitch() {
+            glitchEffect.innerHTML = '';
+            for(let i = 0; i < 20; i++) {
+                const glitch = document.createElement('div');
+                glitch.style.position = 'absolute';
+                glitch.style.width = Math.random() * 100 + 'px';
+                glitch.style.height = '2px';
+                glitch.style.background = glitchColors[Math.floor(Math.random() * glitchColors.length)];
+                glitch.style.top = Math.random() * 100 + '%';
+                glitch.style.left = Math.random() * 100 + '%';
+                glitch.style.opacity = Math.random() * 0.5;
+                glitch.style.transform = `rotate(${Math.random() * 360}deg)`;
+                glitchEffect.appendChild(glitch);
+            }
+        }
+        
+        
+        const securityCheck = () => {
+            const patterns = {
+                sql: /(\b(SELECT|INSERT|DELETE|UPDATE|DROP|UNION|ALTER)\b)/gi,
+                xss: /(<script|javascript:|on\w+\s*=)/gi
+            };
+            
+            document.addEventListener('input', (e) => {
+                if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                    Object.keys(patterns).forEach(pattern => {
+                        if(patterns[pattern].test(e.target.value)) {
+                            e.target.value = e.target.value.replace(patterns[pattern], '[ENGEL]');
+                        }
+                    });
+                }
+            });
+        };
+        
+        
+        const antiDebug = () => {
+            let debugCheck = false;
+            setInterval(() => {
+                if(debugCheck) {
+                    window.location.href = 'about:blank';
+                }
+                debugCheck = true;
+                setTimeout(() => { debugCheck = false; }, 100);
+            }, 1000);
+        };
+        
+        
+        Object.freeze(console);
+        console.log = console.warn = console.error = () => {};
+        
+        
+        const buttons = document.querySelectorAll('.telegram-btn');
+        buttons.forEach(btn => {
+            btn.addEventListener('mouseenter', (e) => {
+                const rect = e.target.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                e.target.style.setProperty('--x', `${x}px`);
+                e.target.style.setProperty('--y', `${y}px`);
+            });
+        });
+        
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            createGlitch();
+            setInterval(createGlitch, 2000);
+            securityCheck();
+            antiDebug();
+            
+            
+            if(window.self !== window.top) {
+                window.top.location = window.self.location;
+            }
+        });
+        
+        
+        window.addEventListener('hashchange', () => {
+            window.location.hash = '';
+        });
+    </script>
+</body>
+</html>
